@@ -30,7 +30,7 @@ func FetchAPIdata(url string) ([]byte, error) {
 	resp, err := http.Get(url)
 	// this err in the HTTP request itself
 	if err != nil {
-		return nil, err
+		return nil, fmt.Errorf("Faild to connect to API: %w", err)
 	}
 	defer resp.Body.Close()
 
@@ -41,7 +41,7 @@ func FetchAPIdata(url string) ([]byte, error) {
 
 	body, err := io.ReadAll(resp.Body)
 	if err != nil {
-		return nil, err
+		return nil, fmt.Errorf("Faild to read API Data: %w", err)
 	}
 
 	return body, nil
@@ -54,27 +54,16 @@ func FetchAllArtistsData() ([]ArtistAPI, error) {
 	var artists []ArtistAPI
 	respbyte, err := FetchAPIdata(url)
 	if err != nil {
-		fmt.Println("Error in fetching")
-		return nil, err
+		return nil, fmt.Errorf("Error Fetching API Data: %w", err)
 	}
 
 	// Decode the API JSON data
 	err = json.Unmarshal(respbyte, &artists)
 
 	if err != nil {
-		fmt.Println("Error in Decoding")
-		return nil, err
+		return nil, fmt.Errorf("Error decoding API Data: %w", err)
 	}
 
-	// replace inaproperate image
-	/*
-		nameToReplace := "Xyz"
-		for i := range artists {
-			if artists[i].Name == nameToReplace {
-				artists[i].Image = "/static/images/replacementImage.png"
-			}
-		}*/
-	//--------------------------
 	return artists, nil
 }
 
@@ -84,14 +73,13 @@ func FetchArtistDetailsByID(id int) (ArtistDetails, error) {
 
 	artists, err := FetchAllArtistsData()
 	if err != nil {
-		fmt.Println(err)
-		return artistDetails, err
+		return artistDetails, fmt.Errorf("Error Fetching API Data: %w", err)
 	}
 
 	// search for the selected artist by the ID
 	var found bool
 	for _, a := range artists {
-		for a.ID == id {
+		if a.ID == id {
 			artistDetails.Artist = a
 			found = true
 			break
@@ -99,25 +87,25 @@ func FetchArtistDetailsByID(id int) (ArtistDetails, error) {
 	}
 
 	if !found {
-		return artistDetails, fmt.Errorf("Could not find the selected artist")
+		return artistDetails, fmt.Errorf("Artist with ID %d not found", id)
 	}
 
 	// the artists Location
 	artistDetails.Locations, err = FetchLocationsData(artistDetails.Artist.LocationsURL)
 	if err != nil {
-		return artistDetails, fmt.Errorf("Could not find Artist Details")
+		return artistDetails, fmt.Errorf("Error Fetching API Data: %w", err)
 	}
 
 	// get the concert Dates
 	artistDetails.ConcertDates, err = FetchDatesData(artistDetails.Artist.ConcertDatesURL)
 	if err != nil {
-		return artistDetails, fmt.Errorf("Could not find Artist Details")
+		return artistDetails, fmt.Errorf("Error Fetching API Data: %w", err)
 	}
 
 	// get the Relations Data
 	artistDetails.Relations, err = FetchRelationsData(artistDetails.Artist.RelationsURL)
 	if err != nil {
-		return artistDetails, fmt.Errorf("Could not find Artist Details")
+		return artistDetails, fmt.Errorf("Error Fetching API Data: %w", err)
 	}
 
 	return artistDetails, nil
