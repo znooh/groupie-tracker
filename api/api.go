@@ -84,6 +84,7 @@ func FetchArtistDetailsByID(id int) (ArtistDetails, error) {
 
 	artists, err := FetchAllArtistsData()
 	if err != nil {
+		fmt.Println(err)
 		return artistDetails, err
 	}
 
@@ -92,6 +93,7 @@ func FetchArtistDetailsByID(id int) (ArtistDetails, error) {
 	for _, a := range artists {
 		for a.ID == id {
 			artistDetails.Artist = a
+			found = true
 			break
 		}
 	}

@@ -8,6 +8,13 @@
 <body>
     <h1>Groupie Tracker</h1>
     <p>Welcome to Groupie Tracker!</p>
+    {{range .}}
+    <div>
+        <h2>{{.Name}}</h2>
+        <img src="{{.Image}}" alt="{{.Name}}" width="200">
+
+    </div>
+    {{end}}
 </body>
 
 </html>

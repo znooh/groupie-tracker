@@ -6,7 +6,7 @@ import (
 
 type ArtistRelations struct {
 	ID            int               `json:"id"`
-	DatesLocation map[string]string `json:"dateslocation"`
+	DatesLocation map[string][]string `json:"datesLocations"`
 }
 
 type Relations struct {
