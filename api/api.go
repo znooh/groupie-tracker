@@ -49,7 +49,7 @@ func FetchAPIdata(url string) ([]byte, error) {
 }
 
 func FetchAllArtistsData() ([]ArtistAPI, error) {
-	url := "https://groupietrackers.herokuapp.com/api/artists"
+	url := "https://groupietrackers.01edu.ai/api/artists"
 
 	var artists []ArtistAPI
 	respbyte, err := FetchAPIdata(url)

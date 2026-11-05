@@ -28,7 +28,7 @@ func FetchRelationsData(url string) (ArtistRelations, error) {
 }
 
 func FetchAllArtistsRelationsData() (Relations, error) {
-	url := "https://groupietrackers.herokuapp.com/api/locations"
+	url := "https://groupietrackers.01edu.ai/api/relation"
 
 	var AllRelations Relations
 	respbyte, err := FetchAPIdata(url)

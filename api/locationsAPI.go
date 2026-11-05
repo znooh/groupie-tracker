@@ -28,7 +28,7 @@ func FetchLocationsData(url string) (ArtistLocations, error) {
 }
 
 func FetchAllArtistsLocationsData() (Locations, error) {
-	url := "https://groupietrackers.herokuapp.com/api/locations"
+	url := "https://groupietrackers.01edu.ai/api/locations"
 
 	var AllLocations Locations
 	respbyte, err := FetchAPIdata(url)

@@ -28,7 +28,7 @@ func FetchDatesData(url string) (ArtistDates, error) {
 }
 
 func FetchAllArtistsDatesData() (Dates, error) {
-	url := "https://groupietrackers.herokuapp.com/api/dates"
+	url := "https://groupietrackers.01edu.ai/api/dates"
 
 	var AllDates Dates
 	respbyte, err := FetchAPIdata(url)
