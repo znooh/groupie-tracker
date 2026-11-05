@@ -10,18 +10,21 @@ import (
 
 func HomeHandler(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodGet {
-		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
+		ErrorHandler(w, http.StatusMethodNotAllowed,
+			"Method Not Allowed", "This page only accepts GET requests.")
 		return
 	}
 
 	if r.URL.Path != "/" {
-		http.Error(w, "Page Not Found", http.StatusNotFound)
+		ErrorHandler(w, http.StatusNotFound,
+			"Page Not Found", "The page you requested does not exist.")
 		return
 	}
 
 	tmpl, err := template.ParseFiles("templates/index.html")
 	if err != nil {
-		http.Error(w, "Internal server error", http.StatusInternalServerError)
+		ErrorHandler(w, http.StatusInternalServerError,
+			"Internal Server Error", "The homepage could not be loaded.")
 		return
 	}
 
@@ -36,7 +39,8 @@ func HomeHandler(w http.ResponseWriter, r *http.Request) {
 
 	err = tmpl.Execute(w, artists)
 	if err != nil {
-		http.Error(w, "Internal server error", http.StatusInternalServerError)
+		ErrorHandler(w, http.StatusInternalServerError,
+			"Internal Server Error", "The homepage could not be displayed.")
 		return
 	}
 }
