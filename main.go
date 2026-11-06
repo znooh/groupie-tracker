@@ -8,6 +8,7 @@ import (
 
 func main() {
 	http.HandleFunc("/", handlers.HomeHandler)
+	http.HandleFunc("/artist", handlers.ArtistDetailsHandler)
 
 	err := http.ListenAndServe(":8080", nil)
 	if err != nil {
