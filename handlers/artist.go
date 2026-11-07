@@ -31,8 +31,8 @@ func ArtistDetailsHandler(w http.ResponseWriter, r *http.Request) {
 	// TODO: Fetch artist details from API
 	selectedArtist, err := api.FetchArtistDetailsByID(id)
 	if err != nil {
-		ErrorHandler(w, http.StatusInternalServerError,
-			"Internal Server Error", "The artist detail page could not be displayed.")
+		ErrorHandler(w, http.StatusBadGateway,
+			"Bad Gateway", "Unable to load the artist's details right now. Please try again later.")
 		return
 	}
 	//_ = id
