@@ -1,10 +1,10 @@
 package handlers
 
 import (
+	"groupie-tracker/api"
 	"html/template"
 	"net/http"
 	"strconv"
-	"groupie-tracker/api"
 )
 
 func ArtistDetailsHandler(w http.ResponseWriter, r *http.Request) {
@@ -28,15 +28,13 @@ func ArtistDetailsHandler(w http.ResponseWriter, r *http.Request) {
 			"Bad Request", "Invalid artist ID.")
 		return
 	}
-	// TODO: Fetch artist details from API
 	selectedArtist, err := api.FetchArtistDetailsByID(id)
 	if err != nil {
 		ErrorHandler(w, http.StatusBadGateway,
 			"Bad Gateway", "Unable to load the artist's details right now. Please try again later.")
 		return
 	}
-	//_ = id
-	// end of fetching data
+
 	tmpl, err := template.ParseFiles("templates/artist.html")
 	if err != nil {
 		ErrorHandler(w, http.StatusInternalServerError,
@@ -44,8 +42,6 @@ func ArtistDetailsHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// TODO: Execute the template and pass artistDetails as its data
-	//_ = tmpl
 	err = tmpl.Execute(w, selectedArtist)
 	if err != nil {
 		ErrorHandler(w, http.StatusInternalServerError,
