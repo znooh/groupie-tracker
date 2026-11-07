@@ -9,6 +9,7 @@ import (
 
 func ArtistDetailsHandler(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodGet {
+		w.Header().Set("Allow", http.MethodGet)
 		ErrorHandler(w, http.StatusMethodNotAllowed,
 			"Method Not Allowed", "This page only accepts GET requests.")
 		return
