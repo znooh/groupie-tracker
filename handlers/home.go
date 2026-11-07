@@ -3,6 +3,8 @@ package handlers
 import (
 	"html/template"
 	"net/http"
+	"log"
+	"groupie-tracker/api"
 )
 
 func HomeHandler(w http.ResponseWriter, r *http.Request) {
@@ -17,6 +19,16 @@ func HomeHandler(w http.ResponseWriter, r *http.Request) {
 			"Page Not Found", "The page you requested does not exist.")
 		return
 	}
+	
+	// fetch API data of all artists
+	artists, err := api.FetchAllArtistsData()
+	if err != nil {
+		log.Printf("ERROR: Faild to fetch Artists: %v", err)
+		ErrorHandler(w, http.StatusBadGateway,
+			"Bad Gateway", "Something went wrong! Try again later")
+		return
+	}
+	// end -----------------------
 
 	tmpl, err := template.ParseFiles("templates/index.html")
 	if err != nil {
@@ -25,7 +37,7 @@ func HomeHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	err = tmpl.Execute(w, nil)
+	err = tmpl.Execute(w, artists)
 	if err != nil {
 		ErrorHandler(w, http.StatusInternalServerError,
 			"Internal Server Error", "The homepage could not be displayed.")

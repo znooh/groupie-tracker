@@ -1,9 +1,9 @@
 package main
 
 import (
-	"groupie-tracker/handlers"
 	"log"
 	"net/http"
+	"groupie-tracker/handlers"
 )
 
 func main() {
@@ -14,5 +14,4 @@ func main() {
 	if err != nil {
 		log.Fatal("Error starting server:", err)
 	}
-
 }
