@@ -10,6 +10,7 @@ import (
 
 func main() {
 	http.HandleFunc("/", handlers.HomeHandler)
+	http.HandleFunc("/artist", handlers.ArtistDetailsHandler)
 
 	// add for testing Detailed page only
 	// this should be in the details page handler
