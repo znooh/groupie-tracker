@@ -4,6 +4,7 @@ import (
 	"html/template"
 	"net/http"
 	"strconv"
+	"groupie-tracker/api"
 )
 
 func ArtistDetailsHandler(w http.ResponseWriter, r *http.Request) {
@@ -28,7 +29,14 @@ func ArtistDetailsHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	// TODO: Fetch artist details from API
-	_ = id
+	selectedArtist, err := api.FetchArtistDetailsByID(id)
+	if err != nil {
+		ErrorHandler(w, http.StatusInternalServerError,
+			"Internal Server Error", "The artist detail page could not be displayed.")
+		return
+	}
+	//_ = id
+	// end of fetching data
 	tmpl, err := template.ParseFiles("templates/artist.html")
 	if err != nil {
 		ErrorHandler(w, http.StatusInternalServerError,
@@ -37,6 +45,12 @@ func ArtistDetailsHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	// TODO: Execute the template and pass artistDetails as its data
-	_ = tmpl
+	//_ = tmpl
+	err = tmpl.Execute(w, selectedArtist)
+	if err != nil {
+		ErrorHandler(w, http.StatusInternalServerError,
+			"Internal Server Error", "The artist detail page could not be displayed.")
+		return
+	}
 
 }
