@@ -1,0 +1,27 @@
+{{/* Shared pieces used by every page: head, header and footer. */}}
+
+{{define "head"}}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{.}}</title>
+<link rel="stylesheet" href="/static/style.css">
+{{end}}
+
+{{define "header"}}
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+    <div class="container header-inner">
+        <a class="brand" href="/" aria-label="Groupie Tracker home">
+            <span class="music-icon" aria-hidden="true">♫ </span>
+            Groupie Tracker
+        </a>
+    </div>
+</header>
+{{end}}
+
+{{define "footer"}}
+<footer class="site-footer">
+    <div class="container">
+    </div>
+</footer>
+{{end}}
