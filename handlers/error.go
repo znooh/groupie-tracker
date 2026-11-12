@@ -20,7 +20,7 @@ func ErrorHandler(w http.ResponseWriter, statusCode int, errorType, message stri
 		ErrorMessage: message,
 	}
 
-	tmpl, err := template.ParseFiles("templates/error.html")
+	tmpl, err := template.ParseFiles("templates/error.html", "templates/partials.html")
 	if err != nil {
 		http.Error(w, message, statusCode)
 		fmt.Println("Error loading error page:", err)

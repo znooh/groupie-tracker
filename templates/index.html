@@ -1,20 +1,63 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-    <title>Groupie Tracker</title>
+    {{template "head" "Groupie Tracker · Discover the music"}}
 </head>
-
 <body>
-    <h1>Groupie Tracker</h1>
-    <p>Welcome to Groupie Tracker!</p>
-    {{range .}}
-    <div>
-        <h2>{{.Name}}</h2>
-        <img src="{{.Image}}" alt="{{.Name}}" width="200">
+    {{template "header"}}
 
-    </div>
-    {{end}}
+    <main id="main">
+        <section class="hero">
+            <div class="container">
+                <p class="hero-label">EXPLORE • DISCOVER • CONNECT</p>
+                <h1>Every artist has a story.</h1>
+                <p class="lead">Discover the faces behind your favorite bands and explore their performances around the world.</p>
+
+                <!-- Search form -->
+                <form class="search-form" id="search" action="/#artists" method="get" role="search">
+                    <label class="visually-hidden" for="q">Search artists by name</label>
+                    <input class="search-input" type="search" id="q" name="q" value="{{.Query}}"
+                           placeholder="Search by artist or band name" maxlength="100" autocomplete="off">
+                    <button class="btn btn-primary" type="submit">Search</button>
+                    {{if .Query}}<a class="btn btn-ghost" href="/">Clear</a>{{end}}
+                </form>
+            </div>
+        </section>
+
+        <section class="directory container" id="artists" aria-labelledby="directory-title">
+            <div class="section-head">
+                <h2 id="directory-title">{{if .Query}}Results for &ldquo;{{.Query}}&rdquo;{{else}}All artists{{end}}</h2>
+                <p class="muted" role="status">
+                    {{if .Query}}{{len .Artists}} of {{.Total}} artists{{else}}{{.Total}} artists{{end}}
+                </p>
+            </div>
+
+            {{if .Artists}}
+            <ul class="card-grid">
+                {{range .Artists}}
+                <li>
+                    <a class="card" href="/artist?id={{.ID}}">
+                        <img class="card-image" src="{{.Image}}" alt="Photo of {{.Name}}"
+                             width="300" height="300" loading="lazy">
+                        <div class="card-body">
+                            <h3 class="card-title">{{.Name}}</h3>
+                            <p class="card-meta">Since {{.CreationDate}}</p>
+                            <span class="card-link">View details <span aria-hidden="true">&rarr;</span></span>
+                        </div>
+                    </a>
+                </li>
+                {{end}}
+            </ul>
+            {{else}}
+            <div class="empty-state">
+                <h3>No artists found</h3>
+                <p>Nothing matches &ldquo;{{.Query}}&rdquo;. Check the spelling or try a shorter name.</p>
+                <a class="btn btn-primary" href="/">Show all artists</a>
+            </div>
+            {{end}}
+        </section>
+    </main>
+
+    {{template "footer"}}
 </body>
-
 </html>

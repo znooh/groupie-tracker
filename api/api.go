@@ -2,10 +2,14 @@ package api
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"net/http"
 )
+
+// ErrArtistNotFound is returned when no artist matches the requested ID
+var ErrArtistNotFound = errors.New("artist not found")
 
 type ArtistAPI struct {
 	ID              int      `json:"id"`
@@ -87,7 +91,7 @@ func FetchArtistDetailsByID(id int) (ArtistDetails, error) {
 	}
 
 	if !found {
-		return artistDetails, fmt.Errorf("Artist with ID %d not found", id)
+		return artistDetails, fmt.Errorf("artist with ID %d: %w", id, ErrArtistNotFound)
 	}
 
 	// the artists Location

@@ -1,13 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Error</title>
+    {{template "head" printf "%d %s · Groupie Tracker" .StatusCode .ErrorType}}
 </head>
 <body>
-    <h1>{{.StatusCode}} - {{.ErrorType}}</h1>
-    <p>{{.ErrorMessage}}</p>
-    <a href="/">Go Home</a>
+    {{template "header"}}
+
+    <main id="main" class="container">
+        <section class="error-box">
+            <p class="error-code">{{.StatusCode}}</p>
+            <h1>{{.ErrorType}}</h1>
+            <p class="lead">{{.ErrorMessage}}</p>
+            <a class="btn btn-primary" href="/">Back to all artists</a>
+        </section>
+    </main>
+
+    {{template "footer"}}
 </body>
 </html>

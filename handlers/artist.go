@@ -1,6 +1,7 @@
 package handlers
 
 import (
+	"errors"
 	"groupie-tracker/api"
 	"html/template"
 	"net/http"
@@ -31,12 +32,17 @@ func ArtistDetailsHandler(w http.ResponseWriter, r *http.Request) {
 	}
 	selectedArtist, err := api.FetchArtistDetailsByID(id)
 	if err != nil {
+		if errors.Is(err, api.ErrArtistNotFound) {
+			ErrorHandler(w, http.StatusNotFound,
+				"Artist Not Found", "We couldn't find an artist with that ID.")
+			return
+		}
 		ErrorHandler(w, http.StatusBadGateway,
 			"Bad Gateway", "Unable to load the artist's details right now. Please try again later.")
 		return
 	}
 
-	tmpl, err := template.ParseFiles("templates/artist.html")
+	tmpl, err := template.New("artist.html").Funcs(templateFuncs).ParseFiles("templates/artist.html", "templates/partials.html")
 	if err != nil {
 		ErrorHandler(w, http.StatusInternalServerError,
 			"Internal Server Error", "Failed to parse template.")
