@@ -68,6 +68,10 @@ func FetchAPIdata(apiURL string) ([]byte, error) {
 		return nil, fmt.Errorf("Faild to read API Data: %w", err)
 	}
 
+	if len(body) == 0 {
+		return nil, errors.New("API returned an empty response")
+	}
+
 	return body, nil
 	// fmt.Println(string(body))
 }
