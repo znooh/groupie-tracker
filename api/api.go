@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"net/url"
 	"time"
 )
 
@@ -35,8 +36,22 @@ var client = &http.Client{
 		Timeout: 10 * time.Second,
 	}
 
-func FetchAPIdata(url string) ([]byte, error) {
-	resp, err := client.Get(url)
+func FetchAPIdata(apiURL string) ([]byte, error) {
+	// validate URL
+	parsedURL, err := url.ParseRequestURI(apiURL)
+	if err != nil {
+		return nil, fmt.Errorf("Invalid API URL: %w", err)
+	}
+
+	// Allow HTTP only
+	if parsedURL.Scheme != "https" {
+		return nil, errors.New("Only HTTPS URLs are allowed")
+	}
+	// Allow only our API domain
+	if parsedURL.Hostname() != "groupietrackers.01edu.ai" {
+		return nil, errors.New("Unauthorized API domain")
+	}
+	resp, err := client.Get(apiURL)
 	// this err in the HTTP request itself
 	if err != nil {
 		return nil, fmt.Errorf("Faild to connect to API: %w", err)
