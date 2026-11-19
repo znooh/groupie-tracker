@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"time"
 )
 
 // ErrArtistNotFound is returned when no artist matches the requested ID
@@ -30,8 +31,12 @@ type ArtistDetails struct {
 	Relations    ArtistRelations
 }
 
+var client = &http.Client{
+		Timeout: 10 * time.Second,
+	}
+
 func FetchAPIdata(url string) ([]byte, error) {
-	resp, err := http.Get(url)
+	resp, err := client.Get(url)
 	// this err in the HTTP request itself
 	if err != nil {
 		return nil, fmt.Errorf("Faild to connect to API: %w", err)
