@@ -60,7 +60,7 @@ func FetchAPIdata(apiURL string) ([]byte, error) {
 
 	// this an error from the API server side
 	if resp.StatusCode != http.StatusOK {
-		return nil, fmt.Errorf("Error Fetching API Data: %d", resp.StatusCode)
+		return nil, fmt.Errorf("API returned unexpected status: %s", resp.Status)
 	}
 
 	body, err := io.ReadAll(resp.Body)
