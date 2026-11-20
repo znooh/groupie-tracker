@@ -6,6 +6,8 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"net/url"
+	"time"
 )
 
 // ErrArtistNotFound is returned when no artist matches the requested ID
@@ -30,8 +32,26 @@ type ArtistDetails struct {
 	Relations    ArtistRelations
 }
 
-func FetchAPIdata(url string) ([]byte, error) {
-	resp, err := http.Get(url)
+var client = &http.Client{
+		Timeout: 10 * time.Second,
+	}
+
+func FetchAPIdata(apiURL string) ([]byte, error) {
+	// validate URL
+	parsedURL, err := url.ParseRequestURI(apiURL)
+	if err != nil {
+		return nil, fmt.Errorf("Invalid API URL: %w", err)
+	}
+
+	// Allow HTTP only
+	if parsedURL.Scheme != "https" {
+		return nil, errors.New("Only HTTPS URLs are allowed")
+	}
+	// Allow only our API domain
+	if parsedURL.Hostname() != "groupietrackers.01edu.ai" {
+		return nil, errors.New("Unauthorized API domain")
+	}
+	resp, err := client.Get(apiURL)
 	// this err in the HTTP request itself
 	if err != nil {
 		return nil, fmt.Errorf("Faild to connect to API: %w", err)
@@ -40,12 +60,16 @@ func FetchAPIdata(url string) ([]byte, error) {
 
 	// this an error from the API server side
 	if resp.StatusCode != http.StatusOK {
-		return nil, fmt.Errorf("Error Fetching API Data: %d", resp.StatusCode)
+		return nil, fmt.Errorf("API returned unexpected status: %s", resp.Status)
 	}
 
 	body, err := io.ReadAll(resp.Body)
 	if err != nil {
 		return nil, fmt.Errorf("Faild to read API Data: %w", err)
+	}
+
+	if len(body) == 0 {
+		return nil, errors.New("API returned an empty response")
 	}
 
 	return body, nil
